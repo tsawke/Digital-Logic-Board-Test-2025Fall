@@ -1,31 +1,38 @@
 # EGO1 Board Test Project Creation Script
-# 自动生成的TCL脚本
+# 自动创建Vivado项目
 
-# 设置项目路径
+# Set paths
 set project_dir "D:/workspace/DL-BoardTest/project"
 set project_name "ego1_board_test"
-set src_dir "D:\workspace\DL-BoardTest\src"
-set constraints_dir "D:\workspace\DL-BoardTest\constraints"
+set src_dir "D:/workspace/DL-BoardTest/src"
+set xdc_dir "D:/workspace/DL-BoardTest/constraints"
 
-# 创建项目
+# Create project
 create_project $project_name $project_dir -part xc7a35tcsg324-1 -force
 
-# 设置项目属性
+# Set project properties
 set_property target_language Verilog [current_project]
 
-# 添加源文件
-add_files -norecurse [glob -nocomplain $src_dir/*.v]
+# Add source files
+add_files -norecurse [list \
+    "$src_dir/top.v" \
+    "$src_dir/clk_div.v" \
+    "$src_dir/led_test.v" \
+    "$src_dir/btn_test.v" \
+    "$src_dir/sw_test.v" \
+    "$src_dir/seg_test.v" \
+]
 
-# 添加约束文件
-add_files -fileset constrs_1 -norecurse [glob -nocomplain $constraints_dir/*.xdc]
+# Add constraint file
+add_files -fileset constrs_1 -norecurse "$xdc_dir/ego1.xdc"
 
-# 设置顶层模块
+# Set top module
 set_property top top [current_fileset]
 
-# 更新编译顺序
+# Update compile order
 update_compile_order -fileset sources_1
 
 puts "=========================================="
-puts "项目创建完成！"
-puts "请点击 'Run Synthesis' 开始综合"
+puts "Project created successfully!"
+puts "Click 'Run Synthesis' to start"
 puts "=========================================="
